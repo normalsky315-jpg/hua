@@ -13,8 +13,10 @@
 :root {
   --gold: #C9A96E;
   --gold-light: #E8D5A3;
-  --dark: #0D1117;
-  --dark-navy: #111820;
+  --dark: #080e18;
+  --dark-navy: #0b1623;
+  --dark-mid: #0e1d2e;
+  --blue-wave: #1a3a5c;
   --cream: #F5F0E8;
   --white: #FFFFFF;
   --text-light: rgba(255,255,255,0.85);
@@ -27,7 +29,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Noto Serif TC', serif;
-  background: var(--dark);
+  background: linear-gradient(160deg, #080e18 0%, #0b1a2e 40%, #0d1f35 70%, #080e18 100%);
   color: var(--white);
   overflow-x: hidden;
 }
@@ -36,6 +38,26 @@ body {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--dark); }
 ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ============ 動態效果：文字逐行淡入上滑 ============ */
+.anim-line {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.anim-line.in { opacity: 1; transform: translateY(0); }
+
+/* 每行延遲 */
+.anim-line:nth-child(1)  { transition-delay: 0.05s; }
+.anim-line:nth-child(2)  { transition-delay: 0.18s; }
+.anim-line:nth-child(3)  { transition-delay: 0.31s; }
+.anim-line:nth-child(4)  { transition-delay: 0.44s; }
+.anim-line:nth-child(5)  { transition-delay: 0.57s; }
+.anim-line:nth-child(6)  { transition-delay: 0.70s; }
+.anim-line:nth-child(7)  { transition-delay: 0.83s; }
+
+/* 數字計數動畫 */
+.stat-count { display: inline; }
 
 /* ============ NAVIGATION ============ */
 nav {
@@ -283,9 +305,9 @@ section { position: relative; }
 /* ============ ARCHITECTURE SECTION ============ */
 .architecture {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 3fr;
   min-height: 80vh;
-  background: var(--dark-navy);
+  background: linear-gradient(135deg, #0b1623 0%, #0e2040 50%, #0b1623 100%);
 }
 
 .arch-content {
@@ -335,7 +357,7 @@ section { position: relative; }
 
 /* ============ LANDSCAPE SECTION ============ */
 .landscape {
-  background: linear-gradient(180deg, #0a1420 0%, #0D1117 100%);
+  background: linear-gradient(180deg, #0b1e33 0%, #080e18 100%);
   padding: 70px 0;
 }
 
@@ -380,7 +402,7 @@ section { position: relative; }
 
 /* ============ ABOUT SECTION ============ */
 .about {
-  background: url('images/arch2.JPG') center/cover no-repeat;
+  background: url('images/information1.jpg') center/cover no-repeat;
   position: relative;
   padding: 70px 80px;
 }
@@ -389,81 +411,54 @@ section { position: relative; }
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(13,17,23,0.82);
+  background: linear-gradient(135deg,
+    rgba(8,14,24,0.88) 0%,
+    rgba(11,25,48,0.82) 50%,
+    rgba(8,14,24,0.88) 100%);
+  backdrop-filter: blur(1px);
 }
 
-.about-inner {
+/* 置中排版 */
+.about-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 80px;
-  align-items: center;
-  max-width: 1200px;
 }
 
-.about-img-wrap {
-  width: 300px;
-  height: 380px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
+.about-grid .about-img-wrap { display: none; }
 
-.about-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.about-text-lines { margin-bottom: 0; }
+
+.about-text-lines p {
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+  line-height: 2.8;
+  font-weight: 300;
 }
 
 .about-stats {
   display: flex;
-  gap: 60px;
-  margin-top: 48px;
-}
-
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 56px;
-  font-weight: 300;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.stat-num sup {
-  font-size: 24px;
-  vertical-align: top;
-  margin-top: 8px;
-  display: inline-block;
-}
-
-.stat-label {
-  font-size: 12px;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-  margin-top: 6px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 300px 1fr;
   gap: 80px;
-  align-items: center;
-  max-width: 1200px;
-  position: relative;
-  z-index: 2;
+  margin-top: 52px;
+  justify-content: center;
 }
 
-.about-text-lines p {
-  font-size: 14px;
-  letter-spacing: 0.12em;
-  color: var(--text-light);
-  line-height: 2.6;
-  font-weight: 300;
+.gold-divider-center {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto;
 }
 
 /* ============ HOTEL AMENITIES ============ */
 .amenities {
-  background: var(--dark);
+  background: linear-gradient(180deg, #080e18 0%, #0b1a2e 50%, #080e18 100%);
   padding: 70px 0 60px;
 }
 
@@ -820,19 +815,19 @@ footer {
 <!-- ============ ARCHITECTURE ============ -->
 <section class="architecture" id="architecture">
   <div class="arch-content reveal">
-    <p class="section-label">ARCHITECTURE</p>
-    <h2 class="section-title">
+    <p class="section-label anim-line">ARCHITECTURE</p>
+    <h2 class="section-title anim-line">
       流線波浪外型<br>
       連結湖景與生活<br>
       的視覺延伸
     </h2>
-    <div class="gold-divider"></div>
+    <div class="gold-divider anim-line"></div>
     <div class="arch-desc">
-      <p>正面果嶺公園</p>
-      <p>整體建築外觀採流線波浪設計</p>
-      <p>宛如澄清湖水波的視覺延伸</p>
-      <p>讓29層的曲線雙塔化作柔美曲線</p>
-      <p>在天際線中優雅矗立 成就仁武新地標</p>
+      <p class="anim-line">正面果嶺公園</p>
+      <p class="anim-line">整體建築外觀採流線波浪設計</p>
+      <p class="anim-line">宛如澄清湖水波的視覺延伸</p>
+      <p class="anim-line">讓29層的曲線雙塔化作柔美曲線</p>
+      <p class="anim-line">在天際線中優雅矗立 成就仁武新地標</p>
     </div>
   </div>
   <div class="arch-images">
@@ -846,12 +841,12 @@ footer {
 <!-- ============ LANDSCAPE ============ -->
 <section class="landscape" id="landscape">
   <div class="landscape-header reveal">
-    <p class="section-label">LANDSCAPE · LOCATION</p>
-    <h2 class="section-title">
+    <p class="section-label anim-line">LANDSCAPE · LOCATION</p>
+    <h2 class="section-title anim-line">
       絕版地段<br>
       一眼收錄萬頃碧波
     </h2>
-    <div class="gold-divider"></div>
+    <div class="gold-divider anim-line"></div>
   </div>
   <div class="landscape-grid reveal">
     <div class="view-item view-main">
@@ -875,25 +870,25 @@ footer {
 <!-- ============ HOTEL AMENITIES ============ -->
 <section class="amenities" id="amenities">
   <div class="amenities-header reveal">
-    <p class="section-label">HOTEL AMENITIES</p>
-    <h2 class="section-title">飯店級精品公設</h2>
+    <p class="section-label anim-line">HOTEL AMENITIES</p>
+    <h2 class="section-title anim-line">飯店級精品公設</h2>
   </div>
   <div class="amenities-taglines reveal">
-    <p>專為躍層人士打造</p>
-    <p>在家即享受飯店般的奢華體驗</p>
-    <p>生活的每一刻，都值得極致款待</p>
+    <p class="anim-line">專為躍層人士打造</p>
+    <p class="anim-line">在家即享受飯店般的奢華體驗</p>
+    <p class="anim-line">生活的每一刻，都值得極致款待</p>
   </div>
 
-  <!-- 第一組 (第1頁): am6大 + am1/am2/am3/am4小 -->
+  <!-- 第一頁：am1大（無邊際泳池）+ 4小 -->
   <div class="amenities-grid-wrap amenities-page" id="amPage1">
     <div class="amenities-grid">
       <div class="am-item am-main">
-        <img src="images/am6.jpg" alt="接待大廳">
-        <span class="am-label">接待大廳</span>
-      </div>
-      <div class="am-item am-sm">
         <img src="images/am1.jpg" alt="無邊際泳池">
         <span class="am-label">無邊際泳池</span>
+      </div>
+      <div class="am-item am-sm">
+        <img src="images/am6.jpg" alt="接待大廳">
+        <span class="am-label">接待大廳</span>
       </div>
       <div class="am-item am-sm">
         <img src="images/am2.jpg" alt="空中花園吧台">
@@ -910,28 +905,28 @@ footer {
     </div>
   </div>
 
-  <!-- 第二組 (第2頁): am5大 + am7/am8/am9/am10小 -->
+  <!-- 第二頁：am8大（景觀休憩平台）+ 4小 -->
   <div class="amenities-grid-wrap amenities-page" id="amPage2" style="display:none;">
     <div class="amenities-grid">
       <div class="am-item am-main">
+        <img src="images/am8.jpg" alt="景觀休憩平台">
+        <span class="am-label">景觀休憩平台</span>
+      </div>
+      <div class="am-item am-sm">
         <img src="images/am5.jpg" alt="音樂大廳">
         <span class="am-label">音樂大廳</span>
       </div>
       <div class="am-item am-sm">
-        <img src="images/am7.jpg" alt="空中花園">
-        <span class="am-label">空中花園</span>
-      </div>
-      <div class="am-item am-sm">
-        <img src="images/am8.jpg" alt="貴賓交誼廳">
-        <span class="am-label">貴賓交誼廳</span>
+        <img src="images/am7.jpg" alt="空中花園一隅">
+        <span class="am-label">空中花園一隅</span>
       </div>
       <div class="am-item am-sm">
         <img src="images/am9.jpg" alt="多功能交誼廳">
         <span class="am-label">多功能交誼廳</span>
       </div>
       <div class="am-item am-sm">
-        <img src="images/am10.JPG" alt="Sky Lounge">
-        <span class="am-label">Sky Lounge</span>
+        <img src="images/am10.JPG" alt="KTV視聽娛樂空間">
+        <span class="am-label">KTV視聽娛樂空間</span>
       </div>
     </div>
   </div>
@@ -946,32 +941,27 @@ footer {
 <!-- ============ ABOUT ============ -->
 <section class="about" id="about">
   <div class="about-grid">
-    <div class="about-img-wrap">
-      <img src="images/arch1.jpg" alt="華雄建設">
+    <p class="section-label anim-line">ABOUT HUA HSIUNG</p>
+    <h2 class="section-title anim-line" style="color:white;">關於華雄</h2>
+    <div class="gold-divider-center anim-line"></div>
+    <div class="about-text-lines">
+      <p class="anim-line">深耕高雄超過35年</p>
+      <p class="anim-line">秉持誠信、品質、創新的理念</p>
+      <p class="anim-line">用心打造每一個作品</p>
+      <p class="anim-line">為城市創造更美好的未來</p>
     </div>
-    <div>
-      <p class="section-label">ABOUT HUA HSIUNG</p>
-      <h2 class="section-title" style="color:white;">關於華雄</h2>
-      <div class="gold-divider"></div>
-      <div class="about-text-lines">
-        <p>深耕高雄超過35年</p>
-        <p>秉持誠信、品質、創新的理念</p>
-        <p>用心打造每一個作品</p>
-        <p>為城市創造更美好的未來</p>
+    <div class="about-stats">
+      <div class="stat-item anim-line">
+        <div class="stat-num"><span class="stat-count" data-target="35">0</span><sup>+</sup></div>
+        <div class="stat-label">品牌耕耘</div>
       </div>
-      <div class="about-stats">
-        <div>
-          <div class="stat-num">35<sup>+</sup></div>
-          <div class="stat-label">品牌耕耘</div>
-        </div>
-        <div>
-          <div class="stat-num">30<sup>+</sup></div>
-          <div class="stat-label">精品建案</div>
-        </div>
-        <div>
-          <div class="stat-num">5000<sup>+</sup></div>
-          <div class="stat-label">幸福家庭的選擇</div>
-        </div>
+      <div class="stat-item anim-line">
+        <div class="stat-num"><span class="stat-count" data-target="30">0</span><sup>+</sup></div>
+        <div class="stat-label">精品建案</div>
+      </div>
+      <div class="stat-item anim-line">
+        <div class="stat-num"><span class="stat-count" data-target="5000">0</span><sup>+</sup></div>
+        <div class="stat-label">幸福家庭的選擇</div>
       </div>
     </div>
   </div>
@@ -1118,17 +1108,58 @@ setInterval(() => {
   showAmPageAnim(nextIdx);
 }, 5000);
 
-// ======== Intersection Observer 淡入 ========
+// ======== Intersection Observer：reveal + anim-line ========
 const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       e.target.classList.add('visible');
-      observer.unobserve(e.target);
+      // 觸發子元素的 anim-line
+      e.target.querySelectorAll('.anim-line').forEach(el => {
+        el.classList.add('in');
+      });
+      revealObserver.unobserve(e.target);
     }
   });
-}, { threshold: 0.1 });
-reveals.forEach(el => observer.observe(el));
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// 也直接觀察非 reveal 容器內的 anim-line（如 about-grid）
+const animSections = document.querySelectorAll('.about-grid, .amenities-header, .amenities-taglines, .landscape-header, .arch-content');
+const lineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.anim-line').forEach(el => el.classList.add('in'));
+      lineObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+animSections.forEach(el => lineObserver.observe(el));
+
+// ======== 數字計數動畫 ========
+function animateCount(el, target, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start).toLocaleString();
+  }, 16);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-count').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'));
+        animateCount(el, target, 1800);
+      });
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const aboutGrid = document.querySelector('.about-grid');
+if (aboutGrid) countObserver.observe(aboutGrid);
 
 // ======== 表單提交到 Google Sheets ========
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWcDoR71uTjG2zyvuoYmRiZpy6ABxSaMo186djfO3tjzwu_XU6ot5v6kpjOx7PDBtz/exec';
